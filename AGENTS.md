@@ -44,3 +44,8 @@
 
 ## directory
 - look `config\microball.keymap`
+
+## 引き継ぎメモ
+
+- microBall の `/handoff`、`/compress`、`/end` による引き継ぎメモは、このリポジトリの `logs/sessions/` に保存する。
+- `logs/` は `.gitignore` で除外する。引き継ぎメモ、チェックポイント、実行ログはローカルで管理する。
