@@ -969,8 +969,10 @@ def pdf_text(path: Path) -> str:
     pdftotext = shutil.which("pdftotext")
     if not pdftotext:
         raise SystemExit("pdftotext が見つかりません。poppler-utils を入れてください。")
-    text = subprocess.check_output([pdftotext, "-layout", str(path), "-"], text=True)
-    return re.sub(r"\s+", " ", text).strip()
+    # Layout extraction inserts spaces at wrap points. Those wraps change with the
+    # font environment, so compare the full extracted text with whitespace removed.
+    text = subprocess.check_output([pdftotext, str(path), "-"], text=True)
+    return re.sub(r"\s+", "", text)
 
 
 def check_against_committed() -> int:
@@ -987,8 +989,17 @@ def check_against_committed() -> int:
             # WeasyPrint の PDF は同じ入力でもフォント環境でバイト列が変わる。
             # 早見表 PDF は抽出テキストで鮮度を見る。
             if rel.as_posix() == "generated/cheatsheet.pdf":
-                if pdf_text(generated) != pdf_text(committed):
+                generated_text = pdf_text(generated)
+                committed_text = pdf_text(committed)
+                if generated_text != committed_text:
                     mismatches.append(f"stale: docs/keymap/{rel}")
+                    limit = min(len(generated_text), len(committed_text))
+                    index = next((i for i in range(limit) if generated_text[i] != committed_text[i]), limit)
+                    mismatches.append(
+                        "  cheatsheet.pdf text differs at "
+                        f"{index}: generated={generated_text[index:index + 40]!r} "
+                        f"committed={committed_text[index:index + 40]!r}"
+                    )
                 continue
             if generated.read_bytes() != committed.read_bytes():
                 mismatches.append(f"stale: docs/keymap/{rel}")
