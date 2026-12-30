@@ -965,6 +965,14 @@ def generated_files(root: Path) -> list[Path]:
     return files
 
 
+def pdf_text(path: Path) -> str:
+    pdftotext = shutil.which("pdftotext")
+    if not pdftotext:
+        raise SystemExit("pdftotext が見つかりません。poppler-utils を入れてください。")
+    text = subprocess.check_output([pdftotext, "-layout", str(path), "-"], text=True)
+    return re.sub(r"\s+", " ", text).strip()
+
+
 def check_against_committed() -> int:
     with tempfile.TemporaryDirectory() as tmp:
         tmp_root = Path(tmp) / "keymap"
@@ -975,6 +983,12 @@ def check_against_committed() -> int:
             committed = OUT_DIR / rel
             if not committed.exists():
                 mismatches.append(f"missing committed file: docs/keymap/{rel}")
+                continue
+            # WeasyPrint の PDF は同じ入力でもフォント環境でバイト列が変わる。
+            # 早見表 PDF は抽出テキストで鮮度を見る。
+            if rel.as_posix() == "generated/cheatsheet.pdf":
+                if pdf_text(generated) != pdf_text(committed):
+                    mismatches.append(f"stale: docs/keymap/{rel}")
                 continue
             if generated.read_bytes() != committed.read_bytes():
                 mismatches.append(f"stale: docs/keymap/{rel}")

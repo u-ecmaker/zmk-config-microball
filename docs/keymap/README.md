@@ -42,7 +42,7 @@ Python 3.12 以降を使います。
 ```sh
 python3 -m pip install -r scripts/requirements-keymap-docs.txt
 # Debian / Ubuntu の例
-sudo apt-get install -y librsvg2-bin fonts-noto-cjk
+sudo apt-get install -y librsvg2-bin fonts-noto-cjk poppler-utils
 SOURCE_DATE_EPOCH=0 python3 scripts/generate_keymap_docs.py
 ```
 
@@ -61,6 +61,8 @@ python3 scripts/generate_keymap_docs.py --check
 ```
 
 GitHub Actions の `keymap-docs` ワークフローも同じ `--check` を実行します。キーマップや生成スクリプトを変えたら、先に再生成してからコミットしてください。
+
+`--check` は SVG、Markdown、YAML、図用 dtsi、rsvg で作った PDF をバイト単位で比較します。WeasyPrint の早見表 PDF は、同じ入力でもフォント環境でバイト列が変わるため、`pdftotext` で取り出した本文を比較します。
 
 ## ツール選定
 
