@@ -1,6 +1,7 @@
 # microBall 全レイヤー図
 
 物理配置は `config/boards/shields/Test/microball.dtsi`、割り当ては `config/microball.keymap` から生成しています。
+dtsi の右親指キー（位置 41）は回転原点 `rx` が `0` のため、そのまま描くと N キーに重なります。図では他の親指キーと同じく原点をキー左上に合わせています。firmware の dtsi は変更していません。
 早見表は [cheatsheet.md](cheatsheet.md) です。コンボはレイヤー図に重ねず、[generated/combos.svg](generated/combos.svg) に分けています。
 
 - 全レイヤー: [generated/layers.svg](generated/layers.svg) / [generated/layers.pdf](generated/layers.pdf)

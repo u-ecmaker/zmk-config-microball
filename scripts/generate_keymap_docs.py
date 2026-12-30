@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import os
 import re
 import shutil
@@ -262,8 +263,135 @@ def parse_sensor_bindings(keymap_text: str, layer_names: list[str]) -> dict[str,
     return result
 
 
+KEY_ATTR_RE = re.compile(r"<&key_physical_attrs\s+([^>]+)>")
+# Other rotated thumb keys in this dtsi use the key top-left as the rotation origin.
+# A larger gap means the origin is not on the key, which swings the drawn key away.
+ROTATION_ORIGIN_MAX_DELTA = 100
+# Adjacent keys may share a thin edge after rotation. Larger penetration hides legends.
+MAX_DRAW_OVERLAP = 0.05
+
+
+def parse_physical_keys(dtsi_text: str) -> list[dict[str, int]]:
+    keys: list[dict[str, int]] = []
+    for raw in KEY_ATTR_RE.findall(dtsi_text):
+        values = [int(token.strip("()")) for token in raw.split()]
+        if len(values) != 7:
+            raise SystemExit(f"key_physical_attrs の要素数が不正です: {raw}")
+        w, h, x, y, r, rx, ry = values
+        keys.append({"w": w, "h": h, "x": x, "y": y, "r": r, "rx": rx, "ry": ry})
+    return keys
+
+
 def dtsi_key_count(dtsi_text: str) -> int:
-    return len(re.findall(r"&key_physical_attrs", dtsi_text))
+    return len(parse_physical_keys(dtsi_text))
+
+
+def rotation_origin_needs_correction(key: dict[str, int]) -> bool:
+    if key["r"] == 0:
+        return False
+    return math.hypot(key["rx"] - key["x"], key["ry"] - key["y"]) > ROTATION_ORIGIN_MAX_DELTA
+
+
+def prepare_draw_layout(dtsi_text: str) -> tuple[str, list[dict[str, int]]]:
+    """Return a drawing-only dtsi. Firmware coordinates stay unchanged."""
+    corrections: list[dict[str, int]] = []
+    keys = parse_physical_keys(dtsi_text)
+    matches = list(KEY_ATTR_RE.finditer(dtsi_text))
+    if len(matches) != len(keys):
+        raise SystemExit("物理キー定義の解析に失敗しました")
+
+    pieces: list[str] = []
+    cursor = 0
+    for index, (match, key) in enumerate(zip(matches, keys)):
+        pieces.append(dtsi_text[cursor : match.start()])
+        if rotation_origin_needs_correction(key):
+            corrections.append(
+                {
+                    "position": index,
+                    "x": key["x"],
+                    "y": key["y"],
+                    "r": key["r"],
+                    "rx": key["rx"],
+                    "ry": key["ry"],
+                    "draw_rx": key["x"],
+                    "draw_ry": key["y"],
+                }
+            )
+            pieces.append(
+                "<&key_physical_attrs "
+                f"{key['w']} {key['h']} {key['x']} {key['y']} "
+                f"{format_dts_int(key['r'])} {key['x']} {key['y']}>"
+            )
+        else:
+            pieces.append(match.group(0))
+        cursor = match.end()
+    pieces.append(dtsi_text[cursor:])
+    draw_text = "".join(pieces)
+    assert_drawn_keys_do_not_cover(parse_physical_keys(draw_text))
+    return draw_text, corrections
+
+
+def format_dts_int(value: int) -> str:
+    return f"({value})" if value < 0 else str(value)
+
+
+def _rotate_point(origin: tuple[float, float], point: tuple[float, float], degrees: float) -> tuple[float, float]:
+    radians = math.radians(degrees)
+    dx = point[0] - origin[0]
+    dy = point[1] - origin[1]
+    return (
+        origin[0] + dx * math.cos(radians) - dy * math.sin(radians),
+        origin[1] + dx * math.sin(radians) + dy * math.cos(radians),
+    )
+
+
+def key_corners(key: dict[str, int]) -> list[tuple[float, float]]:
+    x = key["x"] / 100
+    y = key["y"] / 100
+    w = key["w"] / 100
+    h = key["h"] / 100
+    corners = [(x, y), (x + w, y), (x + w, y + h), (x, y + h)]
+    if key["r"]:
+        origin = (key["rx"] / 100, key["ry"] / 100)
+        corners = [_rotate_point(origin, corner, key["r"] / 100) for corner in corners]
+    return corners
+
+
+def polygon_penetration(a: list[tuple[float, float]], b: list[tuple[float, float]]) -> float:
+    def axes(poly: list[tuple[float, float]]) -> list[tuple[float, float]]:
+        result = []
+        for i, (x1, y1) in enumerate(poly):
+            x2, y2 = poly[(i + 1) % len(poly)]
+            nx, ny = -(y2 - y1), x2 - x1
+            length = math.hypot(nx, ny) or 1.0
+            result.append((nx / length, ny / length))
+        return result
+
+    def project(poly: list[tuple[float, float]], axis: tuple[float, float]) -> tuple[float, float]:
+        dots = [px * axis[0] + py * axis[1] for px, py in poly]
+        return min(dots), max(dots)
+
+    min_penetration = math.inf
+    for axis in axes(a) + axes(b):
+        amin, amax = project(a, axis)
+        bmin, bmax = project(b, axis)
+        overlap = min(amax, bmax) - max(amin, bmin)
+        if overlap <= 0:
+            return 0.0
+        min_penetration = min(min_penetration, overlap)
+    return min_penetration
+
+
+def assert_drawn_keys_do_not_cover(keys: list[dict[str, int]]) -> None:
+    corners = [key_corners(key) for key in keys]
+    covered: list[str] = []
+    for i in range(len(corners)):
+        for j in range(i + 1, len(corners)):
+            penetration = polygon_penetration(corners[i], corners[j])
+            if penetration > MAX_DRAW_OVERLAP:
+                covered.append(f"{i}-{j} ({penetration:.3f}u)")
+    if covered:
+        raise SystemExit("図のキーが重なっています: " + ", ".join(covered))
 
 
 def json_layout_info(path: Path) -> dict[str, Any]:
@@ -338,6 +466,10 @@ def generate(out_root: Path) -> dict[str, Any]:
     gen_dir.mkdir(parents=True, exist_ok=True)
     layers_dir.mkdir(parents=True, exist_ok=True)
 
+    draw_dtsi_text, layout_corrections = prepare_draw_layout(dtsi_text)
+    draw_dtsi_path = gen_dir / "microball-draw.dtsi"
+    draw_dtsi_path.write_text(draw_dtsi_text, encoding="utf-8")
+
     parsed_yaml = gen_dir / "keymap.yaml"
     parse_cmd = [
         keymap_cmd,
@@ -353,7 +485,7 @@ def generate(out_root: Path) -> dict[str, Any]:
     ]
     parsed = subprocess.check_output(parse_cmd, cwd=REPO_ROOT)
     parsed_data = yaml.safe_load(parsed)
-    parsed_data["layout"] = {"dts_layout": "config/boards/shields/Test/microball.dtsi"}
+    parsed_data["layout"] = {"dts_layout": "docs/keymap/generated/microball-draw.dtsi"}
     write_yaml(parsed_yaml, parsed_data)
 
     draw_base = [
@@ -362,7 +494,7 @@ def generate(out_root: Path) -> dict[str, Any]:
         str(DRAWER_CONFIG),
         "draw",
         "-d",
-        str(DTSI_PATH),
+        str(draw_dtsi_path),
     ]
     run(draw_base + [str(parsed_yaml), "-o", str(gen_dir / "layers.svg")])
 
@@ -433,6 +565,7 @@ def generate(out_root: Path) -> dict[str, Any]:
         "left_encoder_conf": "CONFIG_EC11=y" in left_conf,
         "parsed": parsed_data,
         "base_keys": base_keys,
+        "layout_corrections": layout_corrections,
     }
 
     write_cheatsheet(out_root / "cheatsheet.md", analysis)
@@ -626,6 +759,7 @@ def write_cheatsheet_body(path: Path, analysis: dict[str, Any]) -> None:
         "- `default_iPad` は全キー `&trans` の予約レイヤーです。OS 切替や iPad 固有操作は #2 の範囲で、この生成物では実装しません。",
         "- 実機のトラックボール向き、エンコーダ方向、コンボの押しやすさは図だけでは確定できません。",
         "- ZMK Studio で実機側の配列を変えている場合、この図は Git 上の `.keymap` を表します。",
+        "- dtsi 位置 41（かな / Arrow）は `<&key_physical_attrs 100 100 763 350 (-1000) 0 350>` で、回転原点 X が 0 です。他の回転親指キーは原点がキー左上です。このまま描くとキーが N の位置へ移動するため、図の生成時だけ原点を `(763, 350)` にしています。firmware の dtsi は変更していません。",
         "",
         "再生成: `SOURCE_DATE_EPOCH=0 python3 scripts/generate_keymap_docs.py`",
         "",
@@ -662,6 +796,7 @@ def write_layers_md(path: Path, analysis: dict[str, Any]) -> None:
         "# microBall 全レイヤー図",
         "",
         "物理配置は `config/boards/shields/Test/microball.dtsi`、割り当ては `config/microball.keymap` から生成しています。",
+        "dtsi の右親指キー（位置 41）は回転原点 `rx` が `0` のため、そのまま描くと N キーに重なります。図では他の親指キーと同じく原点をキー左上に合わせています。firmware の dtsi は変更していません。",
         "早見表は [cheatsheet.md](cheatsheet.md) です。コンボはレイヤー図に重ねず、[generated/combos.svg](generated/combos.svg) に分けています。",
         "",
         f"- 全レイヤー: [generated/layers.svg](generated/layers.svg) / [generated/layers.pdf](generated/layers.pdf)",
@@ -801,6 +936,11 @@ def write_manifest(path: Path, analysis: dict[str, Any]) -> None:
         "json_key_count": analysis["json"]["key_count"],
         "json_usable_as_physical_layout": False,
         "json_reason": "キー数は一致するが座標が microball.dtsi と異なり、encoder の enabled も overlay と一致しない",
+        "layout_corrections": analysis["layout_corrections"],
+        "layout_correction_reason": (
+            "dtsi の回転キーのうち、回転原点がキー左上から 1u より離れているものを、"
+            "他の親指キーと同じくキー左上へ合わせて図だけ描画する。firmware の dtsi は変更しない"
+        ),
     }
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
@@ -817,6 +957,7 @@ def generated_files(root: Path) -> list[Path]:
         root / "generated" / "combos.pdf",
         root / "generated" / "cheatsheet.pdf",
         root / "generated" / "manifest.json",
+        root / "generated" / "microball-draw.dtsi",
     ]
     layer_dir = root / "generated" / "layers"
     if layer_dir.exists():

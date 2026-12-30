@@ -1,5 +1,5 @@
 layout:
-  dts_layout: config/boards/shields/Test/microball.dtsi
+  dts_layout: docs/keymap/generated/microball-draw.dtsi
 layers:
   default_win:
   - - Q

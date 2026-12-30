@@ -16,12 +16,24 @@ Git 上の現行設定から、人が見る図と AI が読める早見表を生
 | 用途 | ファイル | 扱い |
 |---|---|---|
 | キー割り当て、コンボ、マクロ、sensor-bindings | `config/microball.keymap` | 原本 |
-| 物理キー座標 | `config/boards/shields/Test/microball.dtsi` | 原本 |
+| 物理キー座標 | `config/boards/shields/Test/microball.dtsi` | 原本。図の描画時だけ、回転原点がキーから離れているキーを補正する |
 | トラックボール | `microball_R.overlay` / `microball_R.conf` | 原本 |
 | エンコーダ有無 | `microball_L.overlay` / `microball_R.overlay` | 原本 |
 | `config/microball.json` と `config/microball/config/microball.json` | 同一内容 | キー数は 43 で一致するが、座標が dtsi と異なり、encoder の `enabled: false` も左 overlay と一致しない。図の原本には使わない |
 
 `#define MOUSE 4` などのため、keymap-drawer 単体ではレイヤー名が `4` / `5` / `6` になります。生成スクリプトがキーマップ上のノード名 `MOUSE` / `SCROLL` / `NUM` に戻します。
+
+## 図用の物理レイアウト補正
+
+`microball.dtsi` の位置 41（右親指の かな / Arrow）は次の定義です。
+
+```dts
+<&key_physical_attrs 100 100  763  350 (-1000)     0   350>
+```
+
+ZMK の `rx` / `ry` は回転原点です。同じ dtsi の他の回転親指キーは原点がキー左上 `(x, y)` ですが、このキーだけ `rx = 0` です。keymap-drawer はこの原点で -10 度回転するため、キーが N と `` ` `` の位置へ移動し、凡例が隠れます。
+
+firmware の dtsi は変更しません。生成スクリプトが図用コピー `docs/keymap/generated/microball-draw.dtsi` を作り、このキーの原点だけを `(763, 350)` にします。補正内容は `generated/manifest.json` にも残します。
 
 ## 再生成
 
@@ -83,6 +95,7 @@ keymap-drawer だけでは、マクロ内部、エンコーダ、トラックボ
 - ZMK Studio で実機側だけ変えた配列
 - OS 別レイヤーと OS 差分表（#2）
 - MOUSE レイヤーへ入る操作。現行キーマップと overlay からは見つからない
+- firmware の dtsi 位置 41 の `rx = 0` 自体。図では補正するが、実機表示や Studio 上の配置は未確認
 
 ## 公開情報
 

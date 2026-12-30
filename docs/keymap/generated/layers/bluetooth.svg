@@ -311,7 +311,7 @@ svg.keymap {
 <rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key trans"/>
 <text x="0" y="0" class="key trans tap">▽</text>
 </g>
-<g transform="translate(486, 155) rotate(-10.0)" class="key trans keypos-41">
+<g transform="translate(493, 234) rotate(-10.0)" class="key trans keypos-41">
 <rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key trans"/>
 <text x="0" y="0" class="key trans tap">▽</text>
 </g>
