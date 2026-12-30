@@ -841,21 +841,23 @@ def write_cheatsheet_pdf(path: Path, analysis: dict[str, Any]) -> None:
 
     md = (path.parent.parent / "cheatsheet.md").read_text(encoding="utf-8")
     # Minimal Markdown to HTML for headings, tables, lists, paragraphs.
-    html_body = markdown_to_html(md)
+    # PDF では表を使わない。pdftotext の読み順が列幅とフォント環境で変わるため。
+    html_body = markdown_to_html(md, linear_tables=True)
+    font_face = pdf_font_face_css()
     html = f"""<!DOCTYPE html>
 <html lang="ja">
 <head>
   <meta charset="utf-8"/>
   <title>microBall キーマップ早見表</title>
   <style>
+    {font_face}
     @page {{ size: A4; margin: 14mm; }}
-    body {{ font-family: "Noto Sans CJK JP", "Noto Sans", sans-serif; font-size: 10.5pt; color: #24292e; }}
+    body {{ font-family: "KeymapDoc", "Noto Sans CJK JP", "Noto Sans", sans-serif; font-size: 10.5pt; color: #24292e; }}
     h1 {{ font-size: 18pt; }}
     h2 {{ font-size: 13pt; margin-top: 1.2em; }}
-    table {{ border-collapse: collapse; width: 100%; margin: 0.6em 0 1em; }}
-    th, td {{ border: 1px solid #d0d7de; padding: 4px 6px; vertical-align: top; }}
-    th {{ background: #f6f8fa; }}
-    code {{ font-family: ui-monospace, monospace; font-size: 9.5pt; }}
+    .entry {{ border: 1px solid #d0d7de; padding: 6px 8px; margin: 0 0 6px; }}
+    .entry div {{ margin: 1px 0; }}
+    code {{ font-family: "KeymapDoc", monospace; font-size: 9.5pt; }}
   </style>
 </head>
 <body>
@@ -866,7 +868,22 @@ def write_cheatsheet_pdf(path: Path, analysis: dict[str, Any]) -> None:
     HTML(string=html, base_url=str(REPO_ROOT)).write_pdf(path)
 
 
-def markdown_to_html(md: str) -> str:
+def pdf_font_face_css() -> str:
+    candidates = [
+        Path("/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"),
+        Path("/usr/share/fonts/opentype/noto/NotoSansCJKjp-Regular.otf"),
+        Path("/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc"),
+    ]
+    for font_path in candidates:
+        if font_path.exists():
+            return (
+                "@font-face { font-family: 'KeymapDoc'; "
+                f"src: url('file://{font_path}'); }}"
+            )
+    raise SystemExit("Noto Sans CJK フォントが見つかりません。fonts-noto-cjk を入れてください。")
+
+
+def markdown_to_html(md: str, linear_tables: bool = False) -> str:
     lines = md.splitlines()
     out: list[str] = []
     i = 0
@@ -881,7 +898,7 @@ def markdown_to_html(md: str) -> str:
             while i < len(lines) and lines[i].startswith("|"):
                 rows.append(lines[i])
                 i += 1
-            out.append(table_html(rows))
+            out.append(linear_table_html(rows) if linear_tables else table_html(rows))
             continue
         elif line.startswith("- "):
             out.append("<ul>")
@@ -904,6 +921,25 @@ def inline_md(text: str) -> str:
     text = re.sub(r"`([^`]+)`", r"<code>\1</code>", text)
     text = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r"\1", text)
     return text
+
+
+def linear_table_html(rows: list[str]) -> str:
+    parsed = []
+    for row in rows:
+        cells = [c.strip() for c in row.strip("|").split("|")]
+        parsed.append(cells)
+    if len(parsed) >= 2 and all(re.fullmatch(r":?-{3,}:?", c.replace(" ", "")) for c in parsed[1]):
+        header, body = parsed[0], parsed[2:]
+    else:
+        header, body = None, parsed
+    html = []
+    for row in body:
+        html.append('<div class="entry">')
+        for index, cell in enumerate(row):
+            label = header[index] if header and index < len(header) else f"列{index + 1}"
+            html.append(f"<div>{inline_md(label)}: {inline_md(cell)}</div>")
+        html.append("</div>")
+    return "\n".join(html)
 
 
 def table_html(rows: list[str]) -> str:

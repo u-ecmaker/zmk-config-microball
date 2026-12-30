@@ -11,7 +11,7 @@
     "config/boards/shields/Test/microball_L.conf": "0bff16cf2d3a53c785081422345c8ad70b648584ad7ba17afe72e06f263bdbd3",
     "config/boards/shields/Test/microball_R.conf": "048ea15d02cf5231bea56ebc76f648db7b9aa107f16f8e2db30b9870b8671b9f",
     "docs/keymap/keymap_drawer.yaml": "0198720d084bd8a0fbc2a6da318faba4d9e013f6fdf45d15cde41b0d3421c236",
-    "scripts/generate_keymap_docs.py": "a2d6b513f8e3e301665a5ae5bca9b25b228495a34af8a3c0b9dd36368527b4fd",
+    "scripts/generate_keymap_docs.py": "7a2509bc19ad8365d21051a53412bb35453b57cb7c9d177272fc70374620cd30",
     "scripts/requirements-keymap-docs.txt": "2c6972ca60cb43a313b6bf74668dc0373961ab408002fccafc0affa431583aea"
   },
   "layer_names": [

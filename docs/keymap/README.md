@@ -62,7 +62,7 @@ python3 scripts/generate_keymap_docs.py --check
 
 GitHub Actions の `keymap-docs` ワークフローも同じ `--check` を実行します。キーマップや生成スクリプトを変えたら、先に再生成してからコミットしてください。
 
-`--check` は SVG、Markdown、YAML、図用 dtsi、rsvg で作った PDF をバイト単位で比較します。WeasyPrint の早見表 PDF は、同じ入力でもフォント環境でバイト列と折り返し位置が変わるため、`pdftotext` で取り出した本文から空白を除いて比較します。本文の欠落やキーマップ由来の文言変更は検出します。
+`--check` は SVG、Markdown、YAML、図用 dtsi、rsvg で作った PDF をバイト単位で比較します。早見表 PDF は表組みだと `pdftotext` の読み順がフォント環境で変わるため、PDF 内では各行を上から順の項目として出します。比較は `pdftotext` で取り出した本文から空白を除いた全文です。本文の欠落やキーマップ由来の文言変更は検出します。
 
 ## ツール選定
 
