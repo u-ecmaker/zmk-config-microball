@@ -173,8 +173,8 @@
             bindings = <
 &kp Q             &kp W         &kp E         &kp R             &kp T                                        &kp Y             &kp U  &mt INSERT I  &kp O      &mt LC(PRINTSCREEN) P
 &kp A             &kp S         &kp D         &kp F             &kp G        &trans         &kp MINUS        &kp H             &kp J  &lt 5 K       &kp L      &kp ENTER
-&mt LEFT_SHIFT Z  &kp X         &kp C         &kp V             &kp B        &kp COLON      &lt 8 GRAVE      &kp N             &kp M  &mkp LCLK     &mkp RCLK  &mt LEFT_SHIFT SLASH
-&kp LCTRL         &kp LEFT_WIN  &kp LEFT_ALT  &lt 6 LANGUAGE_2  &lt 2 SPACE  &kp LCTRL      &lt 7 BACKSPACE  &lt 3 LANGUAGE_1                                  &kp LCTRL
+&mt LEFT_SHIFT Z  &kp X         &kp C         &kp V             &kp B        &kp COLON      &lt 8 GRAVE      &kp N             &kp M  &mkp LCLK     &mkp RCLK  &mt RIGHT_SHIFT SLASH
+&kp LCTRL         &kp LEFT_WIN  &kp LEFT_ALT  &lt 6 LANGUAGE_2  &lt 2 SPACE  &kp LCTRL      &lt 7 BACKSPACE  &lt 3 LANGUAGE_1                                  &kp RCTRL
             >;
 
             sensor-bindings = <&scroll_up_down>;
