@@ -1,0 +1,712 @@
+layout:
+  dts_layout: docs/keymap/generated/microball-draw.dtsi
+layers:
+  default_win:
+  - - Q
+    - W
+    - E
+    - R
+    - T
+    - Y
+    - U
+    - t: I
+      h: Ins
+    - O
+    - t: P
+      h: C+PrtSc
+    - A
+    - S
+    - D
+    - F
+  - - G
+    - t: ▽
+      type: trans
+    - '-'
+    - H
+    - J
+    - t: K
+      h: Scroll
+    - L
+    - Enter
+    - t: Z
+      h: LShift
+    - X
+    - C
+    - V
+    - B
+    - ':'
+  - - t: '`'
+      h: BT
+    - N
+    - M
+    - LClk
+    - RClk
+    - t: /
+      h: RShift
+    - LCtrl
+    - Win
+    - LAlt
+    - t: 英数
+      h: Num
+    - t: Space
+      h: Sym
+    - LCtrl
+    - t: Bksp
+      h: Fn
+    - t: かな
+      h: Arrow
+  - - RCtrl
+  default_iPad:
+  - - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+  - - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+  - - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+  - - t: ▽
+      type: trans
+  SYMBOLS:
+  - - '!'
+    - '"'
+    - '!'
+    - '%'
+    - '&'
+    - ''''
+    - '{'
+    - '}'
+    - t: ▽
+      type: trans
+    - '='
+    - '@'
+    - ''''
+    - '"'
+    - t: ▽
+      type: trans
+  - - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - '#'
+    - (
+    - )
+    - t: ▽
+      type: trans
+    - ':'
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - \
+    - t: ▽
+      type: trans
+  - - t: ▽
+      type: trans
+    - '['
+    - ']'
+    - <
+    - '>'
+    - ;
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - type: held
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+  - - '!'
+  ARROW:
+  - - Esc
+    - C+S+Tab
+    - C+G+D
+    - C+Tab
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - PgUp
+    - Up
+    - PgDn
+    - RDP
+    - Home
+    - G+S+C+Tab
+    - G+H
+    - G+Tab
+  - - End
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - Home
+    - Left
+    - Down
+    - Right
+    - End
+    - LShift
+    - G+S+Left
+    - t: ▽
+      type: trans
+    - G+S+Right
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+  - - t: ▽
+      type: trans
+    - Bksp
+    - Del
+    - RDP←
+    - RDP→
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - type: held
+  - - t: ▽
+      type: trans
+  MOUSE:
+  - - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+  - - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - MB1
+    - MB3
+    - MB2
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+  - - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - MB4
+    - MB5
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+  - - t: ▽
+      type: trans
+  SCROLL:
+  - - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+  - - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - type: held
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+  - - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+  - - t: ▽
+      type: trans
+  NUM:
+  - - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - '='
+    - t: ▽
+      type: trans
+    - '~'
+    - \
+    - '7'
+    - '8'
+    - '9'
+    - '-'
+    - '*'
+    - t: ▽
+      type: trans
+    - .
+    - t: ▽
+      type: trans
+  - - '|'
+    - t: ▽
+      type: trans
+    - '%'
+    - ^
+    - '4'
+    - '5'
+    - '6'
+    - +
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - \
+    - t: ▽
+      type: trans
+  - - t: ▽
+      type: trans
+    - /
+    - '1'
+    - '2'
+    - '3'
+    - .
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - type: held
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - '0'
+  - - '*'
+  FUNCTION:
+  - - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - F7
+    - F8
+    - F9
+    - F12
+    - F13
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+  - - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - F10
+    - F4
+    - F5
+    - F6
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+  - - F11
+    - F1
+    - F2
+    - F3
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - type: held
+    - t: ▽
+      type: trans
+  - - t: ▽
+      type: trans
+  bluetooth:
+  - - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: BT
+      h: '0'
+    - t: BT
+      h: '1'
+    - t: BT
+      h: '2'
+    - t: BT
+      h: '3'
+    - t: BT
+      h: '4'
+    - ClrAll
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+  - - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - Clr
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+  - - t: Boot
+      type: held
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - Clr
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+    - t: ▽
+      type: trans
+  - - ClrAll
+combos:
+- p:
+  - 0
+  - 1
+  k: Esc
+- p:
+  - 10
+  - 11
+  k: Tab
+- p:
+  - 11
+  - 12
+  k: S+Tab
+- p:
+  - 20
+  - 19
+  k: MB3
+- p:
+  - 8
+  - 9
+  k: '='
+- p:
+  - 31
+  - 18
+  k: ','
+- p:
+  - 32
+  - 18
+  k: .
+- p:
+  - 21
+  - 33
+  k: Enter
+- p:
+  - 32
+  - 31
+  k: Scroll
+- p:
+  - 31
+  - 30
+  k: MB4
+- p:
+  - 31
+  - 29
+  k: MB5
+- p:
+  - 9
+  - 21
+  k: Enter
+- p:
+  - 18
+  - 19
+  k: C+Z
+- p:
+  - 19
+  - 17
+  k: C+Y

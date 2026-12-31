@@ -1,0 +1,190 @@
+# keymap-drawer 0.23.0 用。図の見た目と凡例だけを変え、ファームの動作は変えない。
+draw_config:
+  dark_mode: "auto"
+  n_columns: 1
+  separate_combo_diagrams: true
+  combo_diagrams_scale: 2
+  shrink_wide_legends: 11
+  key_h: 60
+  footer_text: "Generated from config/microball.keymap + microball.dtsi"
+  svg_extra_style: |
+    svg.keymap {
+      font-family: "Noto Sans CJK JP", "Noto Sans JP", "Noto Sans", sans-serif;
+    }
+
+parse_config:
+  modifier_fn_map:
+    left_ctrl: C
+    right_ctrl: RC
+    left_shift: S
+    right_shift: RS
+    left_alt: A
+    right_alt: AltGr
+    left_gui: G
+    right_gui: RG
+    keycode_combiner: "{mods}+{key}"
+    mod_combiner: "{mod_1}+{mod_2}"
+  layer_legend_map:
+    default_win: Win
+    default_iPad: iPad
+    SYMBOLS: Sym
+    ARROW: Arrow
+    MOUSE: Mouse
+    SCROLL: Scroll
+    NUM: Num
+    FUNCTION: Fn
+    bluetooth: BT
+  raw_binding_map:
+    "&mkp LCLK": LClk
+    "&mkp RCLK": RClk
+    "&mkp MB1": MB1
+    "&mkp MB2": MB2
+    "&mkp MB3": MB3
+    "&mkp MB4": MB4
+    "&mkp MB5": MB5
+    "&bootloader": Boot
+    "&rdp_switch": RDP
+    "&rdp_prev_desktop": RDP←
+    "&rdp_next_desktop": RDP→
+    "&bt BT_CLR": Clr
+    "&bt BT_CLR_ALL": ClrAll
+    "&bt BT_SEL 0": { t: BT, h: "0" }
+    "&bt BT_SEL 1": { t: BT, h: "1" }
+    "&bt BT_SEL 2": { t: BT, h: "2" }
+    "&bt BT_SEL 3": { t: BT, h: "3" }
+    "&bt BT_SEL 4": { t: BT, h: "4" }
+  zmk_keycode_map:
+    LEFT_CONTROL: LCtrl
+    LCTRL: LCtrl
+    LCTL: LCtrl
+    RIGHT_CONTROL: RCtrl
+    RCTRL: RCtrl
+    RCTL: RCtrl
+    LEFT_SHIFT: LShift
+    LSHIFT: LShift
+    LSHFT: LShift
+    RIGHT_SHIFT: RShift
+    RSHIFT: RShift
+    RSHFT: RShift
+    LEFT_ALT: LAlt
+    LALT: LAlt
+    RIGHT_ALT: RAlt
+    RALT: RAlt
+    LEFT_WIN: Win
+    LEFT_GUI: Win
+    LGUI: Win
+    RIGHT_WIN: RWin
+    RIGHT_GUI: RWin
+    RGUI: RWin
+    BACKSPACE: Bksp
+    BSPC: Bksp
+    DELETE: Del
+    DEL: Del
+    ENTER: Enter
+    RETURN: Enter
+    RET: Enter
+    ESCAPE: Esc
+    ESC: Esc
+    SPACE: Space
+    TAB: Tab
+    INSERT: Ins
+    INS: Ins
+    HOME: Home
+    END: End
+    PAGE_UP: PgUp
+    PG_UP: PgUp
+    PAGE_DOWN: PgDn
+    PG_DN: PgDn
+    UP_ARROW: Up
+    UP: Up
+    DOWN_ARROW: Down
+    DOWN: Down
+    LEFT_ARROW: Left
+    LEFT: Left
+    RIGHT_ARROW: Right
+    RIGHT: Right
+    PRINTSCREEN: PrtSc
+    PRINT_SCREEN: PrtSc
+    PSCRN: PrtSc
+    LANGUAGE_1: かな
+    LANG1: かな
+    LANGUAGE_2: 英数
+    LANG2: 英数
+    CAPSLOCK: Caps
+    CAPS: Caps
+    CLCK: Caps
+    MINUS: "-"
+    MINS: "-"
+    COLON: ":"
+    COLN: ":"
+    GRAVE: "`"
+    SLASH: "/"
+    FSLH: "/"
+    EQUAL: "="
+    COMMA: ","
+    DOT: "."
+    PERIOD: "."
+    SEMI: ";"
+    SEMICOLON: ";"
+    SQT: "'"
+    DQT: '"'
+    EXCLAMATION: "!"
+    EXCL: "!"
+    AT: "@"
+    AT_SIGN: "@"
+    HASH: "#"
+    POUND: "#"
+    DOLLAR: "$"
+    PERCENT: "%"
+    CARET: "^"
+    AMPERSAND: "&"
+    AMPS: "&"
+    ASTERISK: "*"
+    ASTRK: "*"
+    STAR: "*"
+    LEFT_PARENTHESIS: "("
+    LPAR: "("
+    RIGHT_PARENTHESIS: ")"
+    RPAR: ")"
+    PLUS: "+"
+    UNDERSCORE: "_"
+    UNDER: "_"
+    BACKSLASH: "\\"
+    BSLH: "\\"
+    PIPE: "|"
+    SINGLE_QUOTE: "'"
+    APOS: "'"
+    DOUBLE_QUOTES: '"'
+    LEFT_BRACKET: "["
+    LBKT: "["
+    RIGHT_BRACKET: "]"
+    RBKT: "]"
+    LEFT_BRACE: "{"
+    LBRC: "{"
+    RIGHT_BRACE: "}"
+    RBRC: "}"
+    LESS_THAN: "<"
+    LT: "<"
+    GREATER_THAN: ">"
+    GT: ">"
+    TILDE: "~"
+    NUMBER_0: "0"
+    NUMBER_1: "1"
+    NUMBER_2: "2"
+    NUMBER_3: "3"
+    NUMBER_4: "4"
+    NUMBER_5: "5"
+    NUMBER_6: "6"
+    NUMBER_7: "7"
+    NUMBER_8: "8"
+    NUMBER_9: "9"
+    N0: "0"
+    N1: "1"
+    N2: "2"
+    N3: "3"
+    N4: "4"
+    N5: "5"
+    N6: "6"
+    N7: "7"
+    N8: "8"
+    N9: "9"

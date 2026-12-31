@@ -1,0 +1,46 @@
+{
+  "keymap_drawer": "0.23.0",
+  "weasyprint": "66.0",
+  "sources": {
+    "config/microball.keymap": "abe6a7284476b3838869cb0537f23fb0e66b7baeee69dc09fb8461312da30d75",
+    "config/boards/shields/Test/microball.dtsi": "27dc59e651b93edaa7d1f799fb60543164b953d4908bef64a2ac67de14e5ad3c",
+    "config/microball.json": "9f7ab60b3434d3f883a29647948c068eddfa617f57d7730b3e81a6efb939c5e8",
+    "config/microball/config/microball.json": "9f7ab60b3434d3f883a29647948c068eddfa617f57d7730b3e81a6efb939c5e8",
+    "config/boards/shields/Test/microball_L.overlay": "64a5a07c66a3fdaf45d9a3c794435837c3f869f2e4e6034c1fe3f947aaac848b",
+    "config/boards/shields/Test/microball_R.overlay": "cf529350413d7b8e0430011e804a88be653a76d17ffee0b34f016e7ba47af438",
+    "config/boards/shields/Test/microball_L.conf": "0bff16cf2d3a53c785081422345c8ad70b648584ad7ba17afe72e06f263bdbd3",
+    "config/boards/shields/Test/microball_R.conf": "048ea15d02cf5231bea56ebc76f648db7b9aa107f16f8e2db30b9870b8671b9f",
+    "docs/keymap/keymap_drawer.yaml": "0198720d084bd8a0fbc2a6da318faba4d9e013f6fdf45d15cde41b0d3421c236",
+    "scripts/generate_keymap_docs.py": "51b0d7b34c7c0aceaf8d0db86f87f063c782d2aba443bb388ad85e51c2379155",
+    "scripts/requirements-keymap-docs.txt": "2c6972ca60cb43a313b6bf74668dc0373961ab408002fccafc0affa431583aea"
+  },
+  "layer_names": [
+    "default_win",
+    "default_iPad",
+    "SYMBOLS",
+    "ARROW",
+    "MOUSE",
+    "SCROLL",
+    "NUM",
+    "FUNCTION",
+    "bluetooth"
+  ],
+  "key_count_keymap": 43,
+  "key_count_dtsi": 43,
+  "json_key_count": 43,
+  "json_usable_as_physical_layout": false,
+  "json_reason": "キー数は一致するが座標が microball.dtsi と異なり、encoder の enabled も overlay と一致しない",
+  "layout_corrections": [
+    {
+      "position": 41,
+      "x": 763,
+      "y": 350,
+      "r": -1000,
+      "rx": 0,
+      "ry": 350,
+      "draw_rx": 763,
+      "draw_ry": 350
+    }
+  ],
+  "layout_correction_reason": "dtsi の回転キーのうち、回転原点がキー左上から 1u より離れているものを、他の親指キーと同じくキー左上へ合わせて図だけ描画する。firmware の dtsi は変更しない"
+}
