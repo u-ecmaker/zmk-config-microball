@@ -235,7 +235,9 @@ def parse_macros(keymap_text: str) -> list[dict[str, str]]:
                 "name": name,
                 "label": label_match.group(1) if label_match else name,
                 "compatible": compatible_match.group(1) if compatible_match else "",
-                "bindings": re.sub(r"\s+", " ", bindings_match.group(1)).strip() if bindings_match else "",
+                "bindings": re.sub(r"\s+", " ", re.sub(r"[<>,]", " ", bindings_match.group(1))).strip()
+                if bindings_match
+                else "",
             }
         )
         i = close + 1
@@ -428,15 +430,50 @@ def encoder_enabled(overlay_text: str, node: str) -> bool | None:
 
 def describe_macro(macro: dict[str, str]) -> str:
     bindings = macro["bindings"]
-    if macro["name"] == "rdp_switch":
-        return "LCtrl+LAlt を押したまま Home をタップし、修飾キーを離す"
-    if macro["name"] == "rdp_prev_desktop":
-        return "LGui+LCtrl を押したまま Left をタップし、修飾キーを離す"
-    if macro["name"] == "rdp_next_desktop":
-        return "LGui+LCtrl を押したまま Right をタップし、修飾キーを離す"
-    if macro["name"] == "to_layer_0":
-        return "レイヤー 0 へ移動したあと、渡されたキーを送る（現行キーマップからは未使用）"
-    return bindings
+    summary = summarize_macro_bindings(bindings)
+    if summary:
+        return f"{summary}。bindings: `{bindings}`"
+    return f"bindings: `{bindings}`"
+
+
+def summarize_macro_bindings(bindings: str) -> str:
+    tokens = re.findall(r"&[A-Za-z0-9_]+(?:\s+[A-Za-z0-9_()]+)*", bindings)
+    if not tokens:
+        return ""
+    parts: list[str] = []
+    index = 0
+    while index < len(tokens):
+        token = tokens[index]
+        if token == "&macro_press":
+            pressed: list[str] = []
+            index += 1
+            while index < len(tokens) and tokens[index].startswith("&kp "):
+                pressed.append(tokens[index][4:])
+                index += 1
+            if pressed:
+                parts.append("+".join(pressed) + " を押す")
+            continue
+        if token == "&macro_tap" and index + 1 < len(tokens) and tokens[index + 1].startswith("&kp "):
+            parts.append(tokens[index + 1][4:] + " をタップ")
+            index += 2
+            continue
+        if token == "&macro_release":
+            released: list[str] = []
+            index += 1
+            while index < len(tokens) and tokens[index].startswith("&kp "):
+                released.append(tokens[index][4:])
+                index += 1
+            if released:
+                parts.append("+".join(released) + " を離す")
+            continue
+        if token.startswith("&to "):
+            parts.append(f"レイヤー {token.split()[1]} へ移動")
+        elif token == "&macro_param_1to1":
+            parts.append("引数のキーを送る")
+        elif token.startswith("&kp "):
+            parts.append(token[4:] + " を送る")
+        index += 1
+    return "、".join(parts)
 
 
 def md_escape(text: str) -> str:
@@ -465,6 +502,9 @@ def generate(out_root: Path) -> dict[str, Any]:
     layers_dir = gen_dir / "layers"
     gen_dir.mkdir(parents=True, exist_ok=True)
     layers_dir.mkdir(parents=True, exist_ok=True)
+    for stale_svg in layers_dir.glob("*.svg"):
+        if stale_svg.stem not in layer_names:
+            stale_svg.unlink()
 
     draw_dtsi_text, layout_corrections = prepare_draw_layout(dtsi_text)
     draw_dtsi_path = gen_dir / "microball-draw.dtsi"

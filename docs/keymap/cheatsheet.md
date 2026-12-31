@@ -71,10 +71,10 @@ OS 別レイヤー（#2）は未実装です。共通操作と差分を分ける
 
 | 名前 | 内容 | 使用箇所 |
 |---|---|---|
-| `to_layer_0` | レイヤー 0 へ移動したあと、渡されたキーを送る（現行キーマップからは未使用） | 現行レイヤーからは未使用 |
-| `rdp_switch` | LCtrl+LAlt を押したまま Home をタップし、修飾キーを離す | ARROW |
-| `rdp_prev_desktop` | LGui+LCtrl を押したまま Left をタップし、修飾キーを離す | ARROW |
-| `rdp_next_desktop` | LGui+LCtrl を押したまま Right をタップし、修飾キーを離す | ARROW |
+| `to_layer_0` | レイヤー 0 へ移動、引数のキーを送る、MACRO_PLACEHOLDER を送る。bindings: `&to 0 &macro_param_1to1 &kp MACRO_PLACEHOLDER` | 現行レイヤーからは未使用 |
+| `rdp_switch` | LCTRL+LALT を押す、HOME をタップ、LCTRL+LALT を離す。bindings: `&macro_press &kp LCTRL &kp LALT &macro_pause_for_release &macro_tap &kp HOME &macro_pause_for_release &macro_release &kp LCTRL &kp LALT` | ARROW |
+| `rdp_prev_desktop` | LGUI+LCTRL を押す、LEFT_ARROW をタップ、LGUI+LCTRL を離す。bindings: `&macro_press &kp LGUI &kp LCTRL &macro_pause_for_release &macro_tap &kp LEFT_ARROW &macro_pause_for_release &macro_release &kp LGUI &kp LCTRL` | ARROW |
+| `rdp_next_desktop` | LGUI+LCTRL を押す、RIGHT_ARROW をタップ、LGUI+LCTRL を離す。bindings: `&macro_press &kp LGUI &kp LCTRL &macro_pause_for_release &macro_tap &kp RIGHT_ARROW &macro_pause_for_release &macro_release &kp LGUI &kp LCTRL` | ARROW |
 | `lt_to_layer_0` | hold で `&mo`、tap で `to_layer_0`。tapping-term 200 ms | 現行レイヤーからは未使用 |
 | `&mt` | flavor `balanced`、`quick-tap-ms = 0` | I/Ins、P/C+PrtSc、Z/LShift、//RShift |
 | `&lt` | 標準の layer-tap | Space/Sym、かな/Arrow、Bksp/Fn、英数/Num、K/Scroll、Grave/BT |
